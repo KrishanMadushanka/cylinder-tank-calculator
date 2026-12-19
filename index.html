@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="si">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -17,7 +17,7 @@
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Sinhala", "Iskoola Pota", sans-serif;
     background: var(--bg); color: var(--text); line-height: 1.5;
   }
   main { max-width: 760px; margin: 0 auto; padding: 32px 20px 48px; }
@@ -31,7 +31,7 @@
   label { display: block; font-weight: 600; font-size: .9rem; margin-bottom: 6px; }
   .field { position: relative; }
   input {
-    width: 100%; padding: 10px 44px 10px 12px; font-size: 1.05rem;
+    width: 100%; padding: 10px 60px 10px 12px; font-size: 1.05rem;
     border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text);
   }
   input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -46,34 +46,27 @@
   .result-row { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
   .result-row > div { flex: 1 1 260px; }
   svg { display: block; max-width: 180px; margin: 0 auto; }
-  h2 { font-size: 1.1rem; margin: 0 0 10px; }
-  .formula {
-    font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .95rem;
-    background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 12px; overflow-x: auto;
-  }
-  ol { padding-left: 20px; margin: 8px 0 0; }
-  li { margin-bottom: 6px; }
   footer { color: var(--muted); font-size: .85rem; text-align: center; }
 </style>
 </head>
 <body>
 <main>
-  <h1>Horizontal Cylinder Tank Calculator</h1>
-  <p class="sub">Enter the tank size and the liquid height in inches to get the filled volume in litres.</p>
+  <h1 lang="en">Horizontal Cylinder Tank Calculator</h1>
+  <p class="sub">ටැංකියේ ප්‍රමාණය සහ දියර මට්ටමේ උස අඟල් වලින් ඇතුළත් කර, පිරී ඇති පරිමාව ලීටර් වලින් ලබා ගන්න.</p>
 
   <section class="card">
     <div class="inputs">
       <div>
-        <label for="d">Diameter (D)</label>
-        <div class="field"><input id="d" type="number" inputmode="decimal" min="0" step="any" value="48"><span class="unit">in</span></div>
+        <label for="d">විෂ්කම්භය (D)</label>
+        <div class="field"><input id="d" type="number" inputmode="decimal" min="0" step="any" value="48"><span class="unit">අඟල්</span></div>
       </div>
       <div>
-        <label for="l">Length (L)</label>
-        <div class="field"><input id="l" type="number" inputmode="decimal" min="0" step="any" value="120"><span class="unit">in</span></div>
+        <label for="l">දිග (L)</label>
+        <div class="field"><input id="l" type="number" inputmode="decimal" min="0" step="any" value="120"><span class="unit">අඟල්</span></div>
       </div>
       <div>
-        <label for="h">Filled height (h)</label>
-        <div class="field"><input id="h" type="number" inputmode="decimal" min="0" step="any" value="18"><span class="unit">in</span></div>
+        <label for="h">පිරී ඇති උස (h)</label>
+        <div class="field"><input id="h" type="number" inputmode="decimal" min="0" step="any" value="18"><span class="unit">අඟල්</span></div>
       </div>
     </div>
     <div class="error" id="err"></div>
@@ -84,14 +77,14 @@
       <div>
         <p class="result-main" id="litres">–</p>
         <div class="stats">
-          <div class="stat"><div class="k">Percent full</div><div class="v" id="pct">–</div></div>
-          <div class="stat"><div class="k">Full capacity</div><div class="v" id="cap">–</div></div>
-          <div class="stat"><div class="k">Empty space</div><div class="v" id="empty">–</div></div>
-          <div class="stat"><div class="k">US gallons</div><div class="v" id="gal">–</div></div>
+          <div class="stat"><div class="k">පිරී ඇති ප්‍රතිශතය</div><div class="v" id="pct">–</div></div>
+          <div class="stat"><div class="k">සම්පූර්ණ ධාරිතාව</div><div class="v" id="cap">–</div></div>
+          <div class="stat"><div class="k">හිස් ඉඩ</div><div class="v" id="empty">–</div></div>
+          <div class="stat"><div class="k">US ගැලුම්</div><div class="v" id="gal">–</div></div>
         </div>
       </div>
       <div>
-        <svg viewBox="0 0 120 120" aria-label="Tank cross-section">
+        <svg viewBox="0 0 120 120" aria-label="ටැංකියේ හරස්කඩ">
           <defs><clipPath id="circ"><circle cx="60" cy="60" r="50"/></clipPath></defs>
           <circle cx="60" cy="60" r="50" fill="var(--fill-light)"/>
           <rect id="liquid" x="10" y="110" width="100" height="0" fill="var(--fill)" clip-path="url(#circ)"/>
@@ -101,25 +94,8 @@
     </div>
   </section>
 
-  <section class="card">
-    <h2>How it works</h2>
-    <p>The liquid in a lying-down cylinder fills a "circular segment" of the round end. Work out that area, multiply by the length, and convert to litres.</p>
-    <div class="formula">
-      R = D / 2<br>
-      A = R² · acos((R − h) / R) − (R − h) · √(2Rh − h²)<br>
-      V (in³) = A · L<br>
-      V (litres) = V (in³) × 0.016387064
-    </div>
-    <ol>
-      <li><strong>R</strong> is the radius, half the diameter.</li>
-      <li><strong>A</strong> is the wet area of the end circle in square inches. <code>acos</code> works in radians.</li>
-      <li>Multiply by the length to get cubic inches.</li>
-      <li>One cubic inch is exactly 0.016387064 litres.</li>
-    </ol>
-    <p>This assumes flat ends. Tanks with domed or rounded ends hold a bit more.</p>
-  </section>
 
-  <footer>All maths runs in your browser. Nothing is sent anywhere.</footer>
+  <footer>සියලු ගණනය කිරීම් ඔබගේ බ්‍රවුසරය තුළම සිදු වේ. කිසිදු දත්තයක් කොහේවත් යවන්නේ නැත.</footer>
 </main>
 
 <script>
@@ -143,20 +119,20 @@
 
   function update() {
     const D = parseFloat($('d').value), L = parseFloat($('l').value), h = parseFloat($('h').value);
-    if ([D, L, h].some(Number.isNaN)) return clear('Fill in all three values.');
-    if (D <= 0 || L <= 0) return clear('Diameter and length must be more than 0.');
-    if (h < 0) return clear('Filled height can\'t be negative.');
-    if (h > D) return clear('Filled height can\'t be more than the diameter.');
+    if ([D, L, h].some(Number.isNaN)) return clear('අගයන් තුනම ඇතුළත් කරන්න.');
+    if (D <= 0 || L <= 0) return clear('විෂ්කම්භය සහ දිග 0 ට වඩා වැඩි විය යුතුයි.');
+    if (h < 0) return clear('පිරී ඇති උස සෘණ අගයක් විය නොහැක.');
+    if (h > D) return clear('පිරී ඇති උස විෂ්කම්භයට වඩා වැඩි විය නොහැක.');
     $('err').textContent = '';
 
     const R = D / 2;
     const litres = filledArea(R, h) * L * IN3_TO_L;
     const capacity = Math.PI * R * R * L * IN3_TO_L;
 
-    $('litres').innerHTML = fmt(litres) + ' <span>litres</span>';
+    $('litres').innerHTML = fmt(litres) + ' <span>ලීටර්</span>';
     $('pct').textContent = fmt(litres / capacity * 100, 1) + ' %';
-    $('cap').textContent = fmt(capacity) + ' L';
-    $('empty').textContent = fmt(capacity - litres) + ' L';
+    $('cap').textContent = fmt(capacity) + ' ලීටර්';
+    $('empty').textContent = fmt(capacity - litres) + ' ලීටර්';
     $('gal').textContent = fmt(litres * L_TO_USGAL);
 
     const px = (h / D) * 100;
